@@ -1,35 +1,36 @@
-import { Type, ChevronDown } from 'lucide-react';
+import { ALargeSmall } from 'lucide-react';
 import { useFont } from '../theme/FontContext';
-import { DEFAULT_FONT, FONTS } from '../theme/fonts';
+import { DEFAULT_FONT, FONTS, findFont } from '../theme/fonts';
 import { useLanguage } from '../i18n/LanguageContext';
 
+// Botón redondo solo con ícono (igual que el de tema). El <select> va encima,
+// transparente, para que al hacer clic se abra la lista nativa de fuentes.
 const FontSelector = () => {
   const { font, setFont } = useFont();
   const { t } = useLanguage();
+  const current = findFont(font)?.name ?? t.fuente.predeterminada;
+  const label = `${t.fuente.label}: ${current}`;
 
   return (
-    <label
-      title={t.fuente.label}
-      className="relative flex-shrink-0 flex items-center gap-1.5 pl-3 pr-2 py-2 rounded-full text-[0.8rem] sm:text-sm font-semibold text-cyan-400 border border-cyan-500/30 bg-slate-800/50 hover:bg-slate-800 hover:text-cyan-300 transition-all duration-300 cursor-pointer"
+    <div
+      title={label}
+      className="relative flex-shrink-0 flex items-center justify-center p-2 rounded-full text-cyan-400 border border-cyan-500/30 bg-slate-800/50 hover:bg-slate-800 hover:text-cyan-300 focus-within:ring-2 focus-within:ring-cyan-500/50 transition-all duration-300"
     >
-      <Type className="w-3.5 h-3.5 sm:w-4 sm:h-4 flex-shrink-0" aria-hidden="true" />
-      <span className="sr-only">{t.fuente.label}</span>
+      <ALargeSmall className="w-3.5 h-3.5 sm:w-4 sm:h-4" aria-hidden="true" />
       <select
         value={font}
         onChange={(e) => setFont(e.target.value)}
-        className="appearance-none bg-transparent pr-5 outline-none cursor-pointer max-w-[8.5rem] sm:max-w-[10rem] truncate"
+        aria-label={label}
+        className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
       >
-        <option value={DEFAULT_FONT} className="bg-slate-900 text-slate-200">
-          {t.fuente.predeterminada}
-        </option>
+        <option value={DEFAULT_FONT}>{t.fuente.predeterminada}</option>
         {FONTS.map((f) => (
-          <option key={f.id} value={f.id} className="bg-slate-900 text-slate-200" style={{ fontFamily: f.stack }}>
+          <option key={f.id} value={f.id} style={{ fontFamily: f.stack }}>
             {f.name}
           </option>
         ))}
       </select>
-      <ChevronDown className="w-3.5 h-3.5 absolute right-2.5 pointer-events-none" aria-hidden="true" />
-    </label>
+    </div>
   );
 };
 
