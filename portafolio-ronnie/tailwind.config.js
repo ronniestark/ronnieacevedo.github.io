@@ -1,4 +1,5 @@
 import defaultColors from 'tailwindcss/colors';
+import defaultTheme from 'tailwindcss/defaultTheme';
 import plugin from 'tailwindcss/plugin';
 
 /*
@@ -61,12 +62,25 @@ export default {
   darkMode: 'class',
   content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
   theme: {
-    extend: { colors },
+    extend: {
+      colors,
+      // Tipo de letra elegido en el selector (FontContext escribe estas variables en <html>)
+      fontFamily: {
+        sans: ['var(--font-sans)'],
+        mono: ['var(--font-mono)'],
+      },
+    },
   },
   plugins: [
     plugin(({ addBase }) => {
       addBase({
-        ':root': { ...lightVars, colorScheme: 'light' },
+        ':root': {
+          ...lightVars,
+          colorScheme: 'light',
+          // Valores por defecto (opción "Predeterminada")
+          '--font-sans': defaultTheme.fontFamily.sans.join(', '),
+          '--font-mono': defaultTheme.fontFamily.mono.join(', '),
+        },
         ':root.dark': { ...darkVars, colorScheme: 'dark' },
       });
     }),

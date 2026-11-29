@@ -11,6 +11,7 @@ import Footer from '../components/Footer';
 import Experiencia from '../components/Experiencia';
 import LanguageToggle from '../components/LanguageToggle';
 import ThemeToggle from '../components/ThemeToggle';
+import FontSelector from '../components/FontSelector';
 import { useLanguage } from '../i18n/LanguageContext';
 
 const Portfolio = () => {
@@ -84,6 +85,7 @@ const Portfolio = () => {
       <span className="flex-shrink-0 w-px h-5 bg-slate-700/70 mx-1"></span>
       <LanguageToggle />
       <ThemeToggle />
+      <FontSelector />
     </div>
   </div>
 </nav>

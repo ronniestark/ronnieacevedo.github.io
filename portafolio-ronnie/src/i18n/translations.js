@@ -12,6 +12,10 @@ export const translations = {
       claro: 'Cambiar a tema claro',
       oscuro: 'Cambiar a tema oscuro',
     },
+    fuente: {
+      label: 'Tipo de letra',
+      predeterminada: 'Predeterminada',
+    },
     inicio: {
       titulo: 'Ing. Ronnie Acevedo',
       subtitulo: 'Soluciones Tecnológicas Integrales',
@@ -230,6 +234,10 @@ export const translations = {
     tema: {
       claro: 'Switch to light theme',
       oscuro: 'Switch to dark theme',
+    },
+    fuente: {
+      label: 'Font',
+      predeterminada: 'Default',
     },
     inicio: {
       titulo: 'Eng. Ronnie Acevedo',
