@@ -35,11 +35,11 @@ export const translations = {
       titulo: 'Ecosistema Tecnológico',
       backend: {
         titulo: 'Backend & Arquitectura',
-        items: ['C#', '.NET (Core/8/9)', 'Java', 'C/C++', 'ASP.NET Core', 'ASP.NET MVC', 'EF Core', 'CQRS (MediatR)', 'DDD', 'REST APIs', 'Arquitectura Limpia', 'Arquitectura en Capas', 'JWT / Seguridad'],
+        items: ['C#', '.NET (Core/8/9/10)', 'Java', 'C/C++', 'ASP.NET Core', 'ASP.NET MVC', 'EF Core', 'CQRS (MediatR)', 'DDD', 'REST APIs', 'Arquitectura Limpia', 'Arquitectura en Capas', 'JWT / Seguridad', 'Background Services', 'AutoMapper', 'FluentValidation', 'OpenAPI / Swagger / Scalar'],
       },
       frontend: {
         titulo: 'Frontend & UI',
-        items: ['Angular', 'React', 'Vue.js', 'Quasar Framework', 'Vuetify', 'TypeScript', 'JavaScript', 'HTML5/CSS3', 'Tailwind CSS', 'SCSS'],
+        items: ['Angular', 'Angular Material', 'Angular SSR', 'Signals', 'RxJS', 'React', 'Vue.js', 'Quasar Framework', 'Vuetify', 'TypeScript', 'JavaScript', 'HTML5/CSS3', 'Tailwind CSS', 'SCSS', 'Vite', 'Apache ECharts', 'i18n'],
       },
       bd: {
         titulo: 'Bases de Datos',
@@ -47,7 +47,7 @@ export const translations = {
       },
       herramientas: {
         titulo: 'Herramientas & IDEs',
-        items: ['Visual Studio', 'VS Code', 'IntelliJ IDEA', 'Android Studio', 'SSMS', 'Postman', 'Git', 'GitHub', 'GitLab', 'CI/CD', 'NVM'],
+        items: ['Visual Studio', 'VS Code', 'IntelliJ IDEA', 'Android Studio', 'SSMS', 'Postman', 'Git', 'GitHub', 'GitLab', 'CI/CD', 'GitHub Actions', 'GitHub Pages', 'NVM'],
       },
       infra: {
         titulo: 'Infraestructura & SO',
@@ -57,6 +57,18 @@ export const translations = {
         titulo: 'Aptitudes Analíticas',
         items: ['Análisis de Requerimientos', 'Reglas de Negocio', 'Resolución de Problemas', 'Pensamiento Crítico', 'Sistemas Resilientes', 'Mantenibilidad'],
       },
+      integraciones: {
+        titulo: 'Integraciones & Machine Learning',
+        items: ['ML.NET', 'FastTree', 'Clasificación de Texto', 'Google OAuth 2.0', 'Gmail API', 'YouTube Data API v3', 'YouTube Analytics API', 'Cifrado de Tokens', 'Sincronización en Segundo Plano'],
+      },
+      escritorio: {
+        titulo: 'Aplicaciones de Escritorio',
+        items: ['WPF', 'MVVM', 'CommunityToolkit.Mvvm', 'Material Design', 'LiveCharts', 'WebView2', 'Reportes PDF (iText 7)', 'Exportación a Excel (ClosedXML)'],
+      },
+      calidad: {
+        titulo: 'Calidad & Observabilidad',
+        items: ['Vitest', 'ESLint', 'Oxlint', 'Prettier', 'Serilog', 'Health Checks', 'Manejo de Errores (ProblemDetails)'],
+      },
     },
     proyectos: {
       titulo: 'Proyectos Destacados',
@@ -64,15 +76,19 @@ export const translations = {
       privado: 'Privado',
       tooltipPrivado: 'Repositorio Privado',
       tooltipPublico: 'Ver en GitHub',
-      descripciones: [
-        'Presentación de página web interactiva para perfil de LinkedIn (Este mismo portafolio).',
-        'API RESTful integrada con Google Cloud y entrenada con ML.NET para la sincronización, análisis y clasificación predictiva de bandejas de correo.',
-        'Sistema de escritorio para un minisuper. Gestiona entrada y salida de productos, punto de venta y administración general.',
-        'Sistema empresarial diseñado para automatizar alertas de vencimiento, optimizar la administración de pólizas y agilizar la gestión de seguros obligatorios.',
-        'Arquitectura backend desarrollada para soportar la lógica de negocio, catálogo de piezas y procesamiento de órdenes de una plataforma de impresión 3D.',
-        'Interfaz web moderna y optimizada en UX/UI para un modelo de negocio B2C enfocado en la venta de productos manufacturados en 3D.',
-        'Plataforma administrativa orientada a centros de acondicionamiento físico, diseñada para gestionar membresías, perfiles de clientes y facturación de manera eficiente.',
-      ],
+      herramientas: 'Herramientas',
+      descripciones: {
+        youtubeAnalitics: 'API REST para analizar canales de YouTube: sincroniza canales y videos, detecta los videos en crecimiento y los que dejaron de generar vistas, identifica Shorts virales y tendencias, y genera recomendaciones de contenido. Se conecta por OAuth a YouTube Analytics para obtener métricas privadas del canal (suscriptores y audiencia) y un servicio en segundo plano toma snapshots periódicos para medir el crecimiento.',
+        front_youtubestats: 'Dashboard web que consume la API de YouTube Analytics: panel con KPIs y gráficas interactivas, ranking de videos, videos en crecimiento y sin tracción, tendencias de Shorts, evolución de suscriptores e ideas de contenido, con tema claro y oscuro.',
+        EmailClassifierAPI: 'API REST que conecta cuentas de Gmail mediante OAuth 2.0, sincroniza los correos en segundo plano y los clasifica automáticamente en categorías (Trabajo, Finanzas, Promociones, Personal, Notificaciones y Spam) con un modelo de ML.NET combinado con reglas. Incluye autenticación con JWT y almacenamiento cifrado de los tokens de Google.',
+        'front-gmail': 'Aplicación web para el clasificador de correos: registro e inicio de sesión con JWT, conexión de la cuenta de Gmail, bandeja de correos agrupados por categoría con su nivel de confianza, panel de resumen y un probador para clasificar textos al instante.',
+        'ronnieacevedo.github.io': 'Presentación de página web interactiva para perfil de LinkedIn (Este mismo portafolio).',
+        ProyectoRanchel: 'Sistema de escritorio para un minisuper. Gestiona entrada y salida de productos, punto de venta y administración general.',
+        PrismaProyecto: 'Sistema empresarial diseñado para automatizar alertas de vencimiento, optimizar la administración de pólizas y agilizar la gestión de seguros obligatorios.',
+        TiendaImpresion3D: 'Arquitectura backend desarrollada para soportar la lógica de negocio, catálogo de piezas y procesamiento de órdenes de una plataforma de impresión 3D.',
+        'tienda-3d': 'Interfaz web moderna y optimizada en UX/UI para un modelo de negocio B2C enfocado en la venta de productos manufacturados en 3D.',
+        SistemaGim: 'Plataforma administrativa orientada a centros de acondicionamiento físico, diseñada para gestionar membresías, perfiles de clientes y facturación de manera eficiente.',
+      },
     },
     footer: {
       tagline: 'Transformando reglas de negocio complejas en sistemas resilientes, escalables y de alto rendimiento.',
@@ -238,11 +254,11 @@ export const translations = {
       titulo: 'Technology Ecosystem',
       backend: {
         titulo: 'Backend & Architecture',
-        items: ['C#', '.NET (Core/8/9)', 'Java', 'C/C++', 'ASP.NET Core', 'ASP.NET MVC', 'EF Core', 'CQRS (MediatR)', 'DDD', 'REST APIs', 'Clean Architecture', 'Layered Architecture', 'JWT / Security'],
+        items: ['C#', '.NET (Core/8/9/10)', 'Java', 'C/C++', 'ASP.NET Core', 'ASP.NET MVC', 'EF Core', 'CQRS (MediatR)', 'DDD', 'REST APIs', 'Clean Architecture', 'Layered Architecture', 'JWT / Security', 'Background Services', 'AutoMapper', 'FluentValidation', 'OpenAPI / Swagger / Scalar'],
       },
       frontend: {
         titulo: 'Frontend & UI',
-        items: ['Angular', 'React', 'Vue.js', 'Quasar Framework', 'Vuetify', 'TypeScript', 'JavaScript', 'HTML5/CSS3', 'Tailwind CSS', 'SCSS'],
+        items: ['Angular', 'Angular Material', 'Angular SSR', 'Signals', 'RxJS', 'React', 'Vue.js', 'Quasar Framework', 'Vuetify', 'TypeScript', 'JavaScript', 'HTML5/CSS3', 'Tailwind CSS', 'SCSS', 'Vite', 'Apache ECharts', 'i18n'],
       },
       bd: {
         titulo: 'Databases',
@@ -250,7 +266,7 @@ export const translations = {
       },
       herramientas: {
         titulo: 'Tools & IDEs',
-        items: ['Visual Studio', 'VS Code', 'IntelliJ IDEA', 'Android Studio', 'SSMS', 'Postman', 'Git', 'GitHub', 'GitLab', 'CI/CD', 'NVM'],
+        items: ['Visual Studio', 'VS Code', 'IntelliJ IDEA', 'Android Studio', 'SSMS', 'Postman', 'Git', 'GitHub', 'GitLab', 'CI/CD', 'GitHub Actions', 'GitHub Pages', 'NVM'],
       },
       infra: {
         titulo: 'Infrastructure & OS',
@@ -260,6 +276,18 @@ export const translations = {
         titulo: 'Analytical Skills',
         items: ['Requirements Analysis', 'Business Rules', 'Problem Solving', 'Critical Thinking', 'Resilient Systems', 'Maintainability'],
       },
+      integraciones: {
+        titulo: 'Integrations & Machine Learning',
+        items: ['ML.NET', 'FastTree', 'Text Classification', 'Google OAuth 2.0', 'Gmail API', 'YouTube Data API v3', 'YouTube Analytics API', 'Token Encryption', 'Background Sync'],
+      },
+      escritorio: {
+        titulo: 'Desktop Applications',
+        items: ['WPF', 'MVVM', 'CommunityToolkit.Mvvm', 'Material Design', 'LiveCharts', 'WebView2', 'PDF Reports (iText 7)', 'Excel Export (ClosedXML)'],
+      },
+      calidad: {
+        titulo: 'Quality & Observability',
+        items: ['Vitest', 'ESLint', 'Oxlint', 'Prettier', 'Serilog', 'Health Checks', 'Error Handling (ProblemDetails)'],
+      },
     },
     proyectos: {
       titulo: 'Featured Projects',
@@ -267,15 +295,19 @@ export const translations = {
       privado: 'Private',
       tooltipPrivado: 'Private Repository',
       tooltipPublico: 'View on GitHub',
-      descripciones: [
-        'Interactive web page presentation for my LinkedIn profile (this very portfolio).',
-        'RESTful API integrated with Google Cloud and trained with ML.NET for the synchronization, analysis and predictive classification of email inboxes.',
-        'Desktop system for a minimarket. Manages product inflow and outflow, point of sale and general administration.',
-        'Enterprise system designed to automate expiration alerts, optimize policy administration and streamline the management of mandatory insurance.',
-        'Backend architecture built to support the business logic, parts catalog and order processing of a 3D printing platform.',
-        'Modern, UX/UI-optimized web interface for a B2C business model focused on selling 3D-manufactured products.',
-        'Administrative platform for fitness centers, designed to efficiently manage memberships, client profiles and billing.',
-      ],
+      herramientas: 'Tools',
+      descripciones: {
+        youtubeAnalitics: 'REST API for analyzing YouTube channels: it syncs channels and videos, detects videos that are growing and videos that stopped getting views, spots viral Shorts and trends, and generates content recommendations. It connects to YouTube Analytics through OAuth to fetch private channel metrics (subscribers and audience), and a background service takes periodic snapshots to measure growth.',
+        front_youtubestats: 'Web dashboard for the YouTube Analytics API: KPI panel with interactive charts, video ranking, growing and stalled videos, Shorts trends, subscriber evolution and content ideas, with light and dark themes.',
+        EmailClassifierAPI: 'REST API that connects Gmail accounts through OAuth 2.0, syncs emails in the background and automatically classifies them into categories (Work, Finance, Promotions, Personal, Notifications and Spam) using an ML.NET model combined with rules. Includes JWT authentication and encrypted storage of Google tokens.',
+        'front-gmail': 'Web app for the email classifier: sign-up and login with JWT, Gmail account connection, an inbox grouped by category with the confidence level of each email, a summary dashboard and a tester to classify text instantly.',
+        'ronnieacevedo.github.io': 'Interactive web page presentation for my LinkedIn profile (this very portfolio).',
+        ProyectoRanchel: 'Desktop system for a minimarket. Manages product inflow and outflow, point of sale and general administration.',
+        PrismaProyecto: 'Enterprise system designed to automate expiration alerts, optimize policy administration and streamline the management of mandatory insurance.',
+        TiendaImpresion3D: 'Backend architecture built to support the business logic, parts catalog and order processing of a 3D printing platform.',
+        'tienda-3d': 'Modern, UX/UI-optimized web interface for a B2C business model focused on selling 3D-manufactured products.',
+        SistemaGim: 'Administrative platform for fitness centers, designed to efficiently manage memberships, client profiles and billing.',
+      },
     },
     footer: {
       tagline: 'Turning complex business rules into resilient, scalable and high-performance systems.',

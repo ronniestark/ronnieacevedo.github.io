@@ -6,18 +6,48 @@ const Proyectos = () => {
   const { t } = useLanguage();
   const p = t.proyectos;
 
-  // Solo datos que no cambian con el idioma (la descripción viene del diccionario)
+  // Solo datos que no cambian con el idioma (la descripción viene del diccionario, por título)
   const reposBase = [
-    { title: "ronnieacevedo.github.io", tech: "JavaScript", color: "bg-yellow-400", visibility: "Public" },
-    { title: "EmailClassifierAPI", tech: "C#", color: "bg-purple-500", visibility: "Public" },
-    { title: "ProyectoRanchel", tech: "C#", color: "bg-purple-500", visibility: "Public" },
+    {
+      title: "youtubeAnalitics", tech: "C#", color: "bg-purple-500", visibility: "Public",
+      tools: [".NET 10", "ASP.NET Core", "EF Core", "SQL Server", "YouTube Data API v3", "YouTube Analytics API", "Google OAuth 2.0", "Background Services", "OpenAPI / Scalar"],
+    },
+    {
+      title: "front_youtubestats", tech: "TypeScript", color: "bg-blue-500", visibility: "Public",
+      tools: ["Angular 22", "Angular Material", "Apache ECharts", "RxJS", "Signals", "Vitest"],
+    },
+    {
+      title: "EmailClassifierAPI", tech: "C#", color: "bg-purple-500", visibility: "Public",
+      tools: [".NET 10", "ASP.NET Core", "ML.NET (FastTree)", "Gmail API", "Google OAuth 2.0", "JWT", "EF Core", "SQL Server", "Swagger"],
+    },
+    {
+      title: "front-gmail", tech: "TypeScript", color: "bg-blue-500", visibility: "Public",
+      tools: ["Angular 22", "Angular Material", "RxJS", "JWT", "HTTP Interceptors", "ESLint", "Vitest"],
+    },
+    {
+      title: "ronnieacevedo.github.io", tech: "JavaScript", color: "bg-yellow-400", visibility: "Public",
+      tools: ["React 19", "Vite", "Tailwind CSS", "Lucide React", "i18n (ES / EN)", "GitHub Actions", "GitHub Pages"],
+    },
+    {
+      title: "ProyectoRanchel", tech: "C#", color: "bg-purple-500", visibility: "Public",
+      tools: [".NET 8", "WPF", "Material Design", "EF Core", "SQL Server", "ClosedXML (Excel)", "iText 7 (PDF)", "WebView2"],
+    },
     { title: "PrismaProyecto", tech: "C#", color: "bg-purple-500", visibility: "Private" },
-    { title: "TiendaImpresion3D", tech: "C#", color: "bg-purple-500", visibility: "Public" },
-    { title: "tienda-3d", tech: "SCSS", color: "bg-pink-500", visibility: "Public" },
-    { title: "SistemaGim", tech: "C#", color: "bg-purple-500", visibility: "Public" },
+    {
+      title: "TiendaImpresion3D", tech: "C#", color: "bg-purple-500", visibility: "Public",
+      tools: [".NET 8", "ASP.NET Core", "Clean Architecture", "EF Core", "SQL Server", "JWT", "BCrypt", "AutoMapper", "FluentValidation", "Serilog", "Health Checks", "Swagger"],
+    },
+    {
+      title: "tienda-3d", tech: "SCSS", color: "bg-pink-500", visibility: "Public",
+      tools: ["Angular 22", "Angular SSR", "Express", "TypeScript", "SCSS", "RxJS", "Vitest"],
+    },
+    {
+      title: "SistemaGim", tech: "C#", color: "bg-purple-500", visibility: "Public",
+      tools: [".NET 8", "WPF", "MVVM (CommunityToolkit)", "Material Design", "EF Core", "SQL Server", "LiveCharts", "ClosedXML (Excel)", "iText 7 (PDF)", "WebView2"],
+    },
   ];
 
-  const repos = reposBase.map((repo, i) => ({ ...repo, desc: p.descripciones[i] }));
+  const repos = reposBase.map((repo) => ({ ...repo, desc: p.descripciones[repo.title] }));
 
   return (
     <div className="relative animate-fade-in max-w-6xl mx-auto py-12 md:py-20 px-4 sm:px-6">
@@ -109,6 +139,25 @@ const Proyectos = () => {
                 <p className="text-slate-400 text-sm mb-6 leading-relaxed">
                   {repo.desc}
                 </p>
+
+                {/* Herramientas utilizadas */}
+                {repo.tools && (
+                  <div className="mb-6">
+                    <h4 className="text-[11px] uppercase tracking-wider font-semibold text-slate-500 mb-2.5">
+                      {p.herramientas}
+                    </h4>
+                    <ul className="flex flex-wrap gap-1.5">
+                      {repo.tools.map((tool) => (
+                        <li
+                          key={tool}
+                          className="text-[11px] px-2 py-1 rounded-md bg-blue-500/10 text-blue-300 border border-blue-500/20"
+                        >
+                          {tool}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
               </div>
 
               {/* Etiqueta de Tecnología Inferior */}

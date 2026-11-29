@@ -1,5 +1,5 @@
 import React from 'react';
-import { Code2, Server, LayoutTemplate, Database, BrainCircuit, Terminal, Wrench } from 'lucide-react';
+import { Code2, Server, LayoutTemplate, Database, BrainCircuit, Terminal, Wrench, Plug, Monitor, ShieldCheck } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext';
 
 // Estilos por categoría (clases completas para que Tailwind las detecte)
@@ -57,6 +57,33 @@ const categorias = [
     sweep: 'from-rose-500/0 via-rose-500/5 to-rose-500/0',
     titleHover: 'group-hover:text-rose-300',
     chip: 'hover:border-rose-400 hover:bg-rose-500/20',
+  },
+  {
+    key: 'integraciones',
+    Icon: Plug,
+    iconColor: 'text-indigo-400',
+    card: 'hover:border-indigo-500/50 hover:shadow-[0_8px_25px_rgba(99,102,241,0.15)]',
+    sweep: 'from-indigo-500/0 via-indigo-500/5 to-indigo-500/0',
+    titleHover: 'group-hover:text-indigo-300',
+    chip: 'hover:border-indigo-400 hover:bg-indigo-500/20',
+  },
+  {
+    key: 'escritorio',
+    Icon: Monitor,
+    iconColor: 'text-sky-400',
+    card: 'hover:border-sky-500/50 hover:shadow-[0_8px_25px_rgba(14,165,233,0.15)]',
+    sweep: 'from-sky-500/0 via-sky-500/5 to-sky-500/0',
+    titleHover: 'group-hover:text-sky-300',
+    chip: 'hover:border-sky-400 hover:bg-sky-500/20',
+  },
+  {
+    key: 'calidad',
+    Icon: ShieldCheck,
+    iconColor: 'text-teal-400',
+    card: 'hover:border-teal-500/50 hover:shadow-[0_8px_25px_rgba(20,184,166,0.15)]',
+    sweep: 'from-teal-500/0 via-teal-500/5 to-teal-500/0',
+    titleHover: 'group-hover:text-teal-300',
+    chip: 'hover:border-teal-400 hover:bg-teal-500/20',
   },
 ];
 
