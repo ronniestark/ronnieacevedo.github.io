@@ -86,6 +86,8 @@ const Portfolio = () => {
       <LanguageToggle />
       <ThemeToggle />
       <FontSelector />
+      {/* Espacio final: en móvil el último botón no queda pegado al borde al deslizar */}
+      <span className="flex-shrink-0 w-1 sm:w-0" aria-hidden="true"></span>
     </div>
   </div>
 </nav>
